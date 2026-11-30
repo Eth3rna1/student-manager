@@ -1,7 +1,7 @@
 # Student Manager
 
 ## About
-This is my final project for my CSS301 Java class. It is a student manager made in Java that incorporates a GUI that allows CRUD (create, remove, update, delete) operations on student information.
+This is my final project for my CSS301 Java class. It is a student manager made in Java that incorporates a GUI that allows CRUD (create, remove, update, delete) operations on student record information.
 
 ![GUI](/images/initial-gui.png)
 
@@ -12,7 +12,7 @@ The GUI takes in 4 fields:
 * Age
 * Course
 
-This fields make up a record of a student.
+These fields make up a record of a student.
 
 ## Things I incorporated
 * Made use of Java's `swing` library to create the GUI.
@@ -22,7 +22,7 @@ This fields make up a record of a student.
 
 ## How to run
 
-I made a Windows batch `.cmd` file that automatically compiles and runs the Java code. Though, this only works for Windows.
+I made a Windows batch `.cmd` file that automatically compiles and runs the Java bytecode. Though, this only works for Windows.
 
 To run manually you must first compile the source code:
 
@@ -35,4 +35,3 @@ Then you can run the Java bytecode by running:
 ```cmd
 java -cp out Main
 ```
-"# student-manager" 
