@@ -13,6 +13,7 @@ public class GUI extends JFrame {
 
     private JTable studentTable;
     private DefaultTableModel tableModel;
+    private JLabel statusLabel;
 
     public GUI(StudentManager manager) {
         super("Student Management System");
@@ -31,7 +32,28 @@ public class GUI extends JFrame {
     private void initializeComponents() {
         add(createInputPanel(), BorderLayout.NORTH);
         add(createTablePanel(), BorderLayout.CENTER);
-        add(createButtonPanel(), BorderLayout.SOUTH);
+
+        JPanel bottomPanel = new JPanel(new BorderLayout());
+
+        bottomPanel.add(createButtonPanel(), BorderLayout.CENTER);
+        bottomPanel.add(createStatusBar(), BorderLayout.SOUTH);
+
+        add(bottomPanel, BorderLayout.SOUTH);
+    }
+
+    private JPanel createStatusBar() {
+        JPanel panel = new JPanel(new BorderLayout());
+
+        statusLabel = new JLabel("Ready");
+        statusLabel.setForeground(Color.GRAY);
+
+        panel.setBorder(
+            BorderFactory.createEmptyBorder(5, 10, 5, 10)
+        );
+
+        panel.add(statusLabel, BorderLayout.WEST);
+
+        return panel;
     }
 
     private JPanel createInputPanel() {
@@ -91,7 +113,11 @@ public class GUI extends JFrame {
 
         addButton.addActionListener(event -> addStudent());
         removeButton.addActionListener(event -> removeStudent());
-        refreshButton.addActionListener(event -> refreshTable());
+
+        refreshButton.addActionListener(event -> {
+            refreshTable();
+            showInfo("Student list refreshed.");
+        });
 
         panel.add(addButton);
         panel.add(removeButton);
@@ -107,10 +133,17 @@ public class GUI extends JFrame {
             int age = Integer.parseInt(ageField.getText().trim());
             String course = courseField.getText();
 
-            manager.addStudent(firstName, lastName, age, course);
+            Student student = manager.addStudent(
+                firstName, lastName, age, course
+            );
 
             refreshTable();
             clearFields();
+
+            showSuccess(
+                "Student " + student.getFirstName() + " " +
+                student.getLastName() + " added successfully."
+            );
 
         } catch (NumberFormatException e) {
             showError("Age must be a whole number.");
@@ -129,15 +162,36 @@ public class GUI extends JFrame {
         }
 
         int modelRow = studentTable.convertRowIndexToModel(row);
+
         String studentId = (String) tableModel.getValueAt(modelRow, 0);
 
         if (manager.deleteStudent(studentId)) {
             refreshTable();
+            showSuccess("Student removed successfully.");
         } else {
             showError("Student could not be found.");
         }
     }
 
+    // Updates the status bar
+    private void showStatus(String message, Color color) {
+        statusLabel.setText(message);
+        statusLabel.setForeground(color);
+    }
+
+    private void showSuccess(String message) {
+        showStatus(message, new Color(34, 139, 34));
+    }
+
+    private void showError(String message) {
+        showStatus(message, Color.RED);
+    }
+
+    private void showInfo(String message) {
+        showStatus(message, Color.GRAY);
+    }
+
+    // Synchronizes the table with the student manager
     private void refreshTable() {
         tableModel.setRowCount(0);
 
@@ -159,14 +213,5 @@ public class GUI extends JFrame {
         lastNameField.setText("");
         ageField.setText("");
         courseField.setText("");
-    }
-
-    private void showError(String message) {
-        JOptionPane.showMessageDialog(
-            this,
-            message,
-            "Error",
-            JOptionPane.ERROR_MESSAGE
-        );
     }
 }
